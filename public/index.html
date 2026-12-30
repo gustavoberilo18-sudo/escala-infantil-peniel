@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala do Departamento Infantil · Peniel Kids</title>
+<meta name="claude:search" content="Escala mensal das tias do departamento infantil de uma igreja, com as classes de 1 a 4 anos e de 5 a 10 anos nas terças e domingos. Monta a escala, preenche automaticamente, registra faltas e gera imagem e PDF coloridos para o grupo do WhatsApp. Visual infantil com nuvens e cores vivas.">
+<meta name="theme-color" content="#29b6f6">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+@font-face{font-family:Fredoka;src:url(vendor/Fredoka.ttf) format("truetype");font-weight:300 700;font-display:swap}
+:root{--azul:#29b6f6;--ceu:#e6f7ff;--tinta:#1b2a6b;--amarelo:#ffd23f;--rosa:#e91e8c;--verde:#33c94a;--laranja:#f4913b;--roxo:#9b59d0;--c14:#6cbf3a;--c510:#17aecf;--linha:#d8e9f3;--cinza:#5d6b8a;--fundo:#f4fbff;--cartao:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.45 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:linear-gradient(180deg,#bfeaff,var(--ceu));padding:12px 16px 0;position:relative;overflow:hidden}
+header .topo{max-width:900px;margin:auto;display:flex;align-items:center;gap:14px}
+header img{width:118px;height:auto;flex:none;filter:drop-shadow(0 4px 6px #0002)}
+header h1{margin:0;font-size:clamp(24px,5vw,36px);line-height:1.05;font-weight:700}
+header h1 span{display:block;font-size:.55em;font-weight:500;color:var(--cinza)}
+.status{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;background:#fff;border-radius:99px;padding:3px 10px;color:var(--cinza)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#bbb}
+.status.ok::before{background:var(--verde)}.status.salvando::before{background:var(--amarelo)}.status.erro::before{background:#e53935}.status.demo::before{background:var(--laranja)}
+.mesbar{max-width:900px;margin:12px auto 0;display:flex;align-items:center;gap:8px;background:var(--amarelo);border-radius:18px 18px 0 0;padding:8px 10px}
+.mesbar h2{flex:1;text-align:center;margin:0;font-size:24px;font-weight:700}
+.mesbar button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+nav{max-width:900px;margin:auto;display:flex;background:#fff;border-bottom:2px solid var(--linha)}
+nav button{flex:1;border:0;background:none;padding:12px 6px;font-weight:600;font-size:16px;color:var(--cinza);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{color:var(--rosa);border-color:var(--rosa)}
+main{max-width:900px;margin:auto;padding:14px 12px 90px}
+.aviso{background:#fff3e0;border:2px dashed var(--laranja);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:2px solid var(--linha);background:#fff;border-radius:14px;padding:8px 14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--azul)}
+.btn.prim{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.btn.verde{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.azul{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn.pequeno{min-height:36px;padding:4px 10px;font-size:14px;border-radius:10px}
+.btn[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.resumo{font-size:14px;color:var(--cinza);margin:-4px 0 12px}
+.culto{background:var(--cartao);border-radius:18px;margin-bottom:12px;box-shadow:0 2px 0 var(--linha);border:2px solid var(--linha);overflow:hidden}
+.culto.oculto{opacity:.55}
+.culto .cab{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#eef8ff}
+.culto.dom .cab{background:#fff4cc}
+.culto.extra .cab{background:#fde7f3}
+.culto .data{font-size:26px;font-weight:700;line-height:1}
+.culto .dia{font-weight:600;color:var(--cinza)}
+.culto .dia b{display:block;color:var(--rosa);font-size:13px}
+.culto .cab .esp{flex:1}
+.vaga{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--linha)}
+.vaga .rot{font-weight:600;font-size:14px;line-height:1.15;padding:6px 8px;border-radius:10px;color:#fff;text-align:center}
+.vaga .rot.c14{background:var(--c14)}.vaga .rot.c510{background:var(--c510)}
+.vaga .rot.aux{background:#fff;border:2px solid currentColor}
+.vaga .rot.aux.c14{color:var(--c14)}.vaga .rot.aux.c510{color:var(--c510)}
+.vaga .campo{display:flex;gap:6px;align-items:center}
+select{width:100%;min-height:44px;border:2px solid var(--linha);border-radius:12px;padding:6px 10px;background:#fff;font-size:16px}
+select.vazio{border-style:dashed;color:var(--cinza)}
+.alerta{font-size:13px;color:#c62828;margin-top:2px}
+.addaux{border:0;background:none;color:var(--cinza);font-size:14px;cursor:pointer;padding:8px 12px;text-decoration:underline}
+.icone{border:0;background:#fff;width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:18px;flex:none}
+.contagem{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.chip{background:#fff;border:2px solid var(--linha);border-radius:99px;padding:2px 10px;font-size:14px}
+.chip b{color:var(--rosa)}
+.chip.zero{border-style:dashed;color:var(--cinza)}
+.tia{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--linha);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.tia .nome{flex:1;font-weight:600;font-size:18px}
+.tia small{display:block;font-weight:400;color:var(--cinza);font-size:13px}
+.selo{display:inline-block;color:#fff;border-radius:8px;padding:0 6px;font-size:12px;margin-right:4px}
+.selo.c14{background:var(--c14)}.selo.c510{background:var(--c510)}
+.vazio-estado{text-align:center;color:var(--cinza);padding:30px 10px}
+section.bloco{background:#fff;border:2px solid var(--linha);border-radius:18px;padding:14px;margin-bottom:14px}
+section.bloco h3{margin:0 0 8px;font-size:20px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:44px;border:2px solid var(--linha);border-radius:12px;padding:8px 10px;font-size:16px;background:#fff}
+.marcas{display:flex;flex-wrap:wrap;gap:8px}
+.marcas label{margin:0;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--linha);border-radius:12px;padding:8px 12px;font-weight:500;cursor:pointer;min-height:44px}
+.marcas input{width:20px;height:20px;accent-color:var(--rosa)}
+dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);color:var(--tinta)}
+dialog::backdrop{background:#1b2a6b88}
+dialog form,dialog .corpo{padding:18px}
+dialog h3{margin:0 0 6px;font-size:22px}
+dialog .pe{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.diacfg{border:2px solid var(--linha);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.diacfg>b{display:block;margin-bottom:6px}
+#previa{width:100%;border-radius:12px;border:2px solid var(--linha);display:block;margin:10px 0;background:#eee;min-height:120px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:14px;max-width:calc(100% - 24px);z-index:9;box-shadow:0 6px 20px #0003}
+.log-item{border-bottom:1px solid var(--linha);padding:8px 0}.log-item p{margin:2px 0}.log-item small{color:var(--cinza)}
+@media(max-width:560px){.vaga{grid-template-columns:92px minmax(0,1fr)}.vaga .rot{font-size:13px}header img{width:88px}}
+@media(prefers-reduced-motion:no-preference){.culto{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <img src="logo.png" alt="Peniel Kids">
+    <div>
+      <h1>Escala do Departamento Infantil<span>IBN Peniel · Berilo/MG</span></h1>
+      <div id="status" class="status"><span>Conectando…</span></div>
+    </div>
+  </div>
+  <div class="mesbar">
+    <button id="mesAnt" aria-label="Mês anterior">‹</button>
+    <h2 id="mesNome">…</h2>
+    <button id="mesProx" aria-label="Próximo mês">›</button>
+  </div>
+</header>
+<nav role="tablist">
+  <button data-aba="escala" role="tab">Escala</button>
+  <button data-aba="tias" role="tab">Tias</button>
+  <button data-aba="mais" role="tab">Mais</button>
+</nav>
+<main id="conteudo"></main>
+
+<dialog id="dlgTia"><form method="dialog" id="formTia">
+  <h3 id="tiaTitulo">Nova tia</h3>
+  <label for="tiaNome">Nome</label>
+  <input type="text" id="tiaNome" required maxlength="60" autocomplete="off">
+  <label>Pode ficar com</label>
+  <div class="marcas" id="tiaClasses"></div>
+  <label for="tiaFone">WhatsApp (opcional)</label>
+  <input type="tel" id="tiaFone" inputmode="tel" placeholder="(33) 98765-4321">
+  <label for="tiaObs">Observação (opcional)</label>
+  <input type="text" id="tiaObs" maxlength="120" placeholder="Ex.: só domingos">
+  <div class="pe">
+    <button type="button" class="btn" id="tiaRemover" hidden>Remover</button>
+    <button type="button" class="btn" value="cancel" data-fechar>Cancelar</button>
+    <button class="btn prim" id="tiaSalvar">Salvar</button>
+  </div>
+</form></dialog>
+
+<dialog id="dlgIndisp"><form method="dialog" id="formIndisp">
+  <h3>Quando <span id="indispNome"></span> não pode</h3>
+  <p class="resumo">Marque os cultos deste mês em que ela não pode ficar. O preenchimento automático respeita isso.</p>
+  <div class="marcas" id="indispLista"></div>
+  <div class="pe"><button type="button" class="btn" data-fechar>Cancelar</button><button class="btn prim">Salvar</button></div>
+</form></dialog>
+
+<dialog id="dlgDias"><form method="dialog" id="formDias">
+  <h3>Cultos e classes</h3>
+  <p class="resumo">Escolha os dias de culto e quais classes funcionam em cada dia. Vale para este mês e os seguintes.</p>
+  <div id="diasLista"></div>
+  <div class="pe"><button type="button" class="btn" data-fechar>Cancelar</button><button class="btn prim">Salvar</button></div>
+</form></dialog>
+
+<dialog id="dlgExtra"><form method="dialog" id="formExtra">
+  <h3>Culto extra</h3>
+  <label for="extraData">Data</label>
+  <input type="date" id="extraData" required>
+  <label for="extraNome">Nome (aparece na escala)</label>
+  <input type="text" id="extraNome" maxlength="40" placeholder="Ex.: Culto de Natal">
+  <label>Classes que vão funcionar</label>
+  <div class="marcas" id="extraClasses"></div>
+  <div class="pe"><button type="button" class="btn" data-fechar>Cancelar</button><button class="btn prim">Adicionar</button></div>
+</form></dialog>
+
+<dialog id="dlgExportar"><div class="corpo">
+  <h3>Imagem e PDF da escala</h3>
+  <div class="marcas" id="previaAbas" style="margin-top:8px"><button class="btn pequeno" data-p="img">Imagem do WhatsApp</button><button class="btn pequeno" data-p="pdf">PDF para imprimir</button></div>
+  <canvas id="previa" aria-label="Prévia da imagem da escala"></canvas>
+  <div class="pe" style="justify-content:stretch">
+    <button class="btn verde" id="btnZap" hidden>Enviar no WhatsApp</button>
+    <button class="btn azul" id="btnImg">Baixar imagem</button>
+    <button class="btn" id="btnPdf">Baixar PDF</button>
+    <button class="btn" id="btnMsg">Copiar mensagem</button>
+    <button class="btn" data-fechar>Fechar</button>
+  </div>
+</div></dialog>
+
+<dialog id="dlgAutor"><form method="dialog" id="formAutor">
+  <h3>Quem está mexendo?</h3>
+  <p class="resumo">Seu nome aparece no histórico de alterações. Fica salvo só neste aparelho.</p>
+  <input type="text" id="autorNome" maxlength="40" placeholder="Seu nome">
+  <div class="pe"><button type="button" class="btn" id="autorPular">Pular</button><button class="btn prim">Salvar</button></div>
+</form></dialog>
+
+<div id="toast" hidden></div>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
